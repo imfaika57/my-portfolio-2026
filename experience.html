@@ -1,0 +1,152 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Merged scene preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:48px 4%;font-family:Inter,sans-serif;background:#fff;--display:'Sora',sans-serif;--ink:#0f1c33;--muted:#566178}.wrap{max-width:1140px;margin:auto}</style><style>/* ===== Experience section: layout + merged scene, borderless (add to your CSS) ===== */
+.exp-layout{display:grid;grid-template-columns:1fr minmax(0,420px);gap:clamp(24px,4vw,56px);align-items:start}
+.exp-cards{display:grid;gap:28px;min-width:0}
+
+.mg{position:sticky;top:calc(var(--hh,72px) + 20px);color:var(--ink,#0f1c33)}
+.mg-head h3{font:800 1.35rem var(--display,'Sora',sans-serif);letter-spacing:-.02em;margin:0}
+.mg-head h3::after{content:"";display:block;width:40px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,#2f6bff,#22d3ee,#fbbf24)}
+.mg-head p{margin:4px 0 0;color:var(--muted,#566178);font-size:.95rem}
+.mg svg{display:block;width:100%;height:auto;margin-top:4px;overflow:visible}
+.mg-live{display:inline-flex;align-items:center;gap:9px;margin:6px 0 0;padding:8px 14px;border-radius:999px;background:#eef3ff;color:#1e3a8a;font-size:.86rem;font-weight:600}
+.mg-live b{flex:none;width:8px;height:8px;border-radius:50%;background:#f59e0b;animation:mgPing 2s infinite}
+
+/* journey */
+.mg-dash{animation:mgDash 1.2s linear infinite}
+.mg-glow{transform-box:fill-box;transform-origin:center;animation:mgGlow 3s ease-in-out infinite}
+.mg-flame{transform-box:fill-box;transform-origin:right center;animation:mgFlame .18s ease-in-out infinite alternate}
+.mg-n .halo{fill:#eef2fb}.mg-n .dot{fill:#c3cee3}.mg-n .lab{fill:#8a98b4}
+.mg-n.n2 .halo{animation:mgH2 8s infinite}.mg-n.n2 .dot{animation:mgD2 8s infinite}.mg-n.n2 .lab{animation:mgL2 8s infinite}
+.mg-n.n3 .halo{animation:mgH3 8s infinite}.mg-n.n3 .dot{animation:mgD3 8s infinite}.mg-n.n3 .lab{animation:mgL3 8s infinite}
+.mg-n.n4 .halo{animation:mgH4 8s infinite}.mg-n.n4 .dot{animation:mgD4 8s infinite}.mg-n.n4 .lab{animation:mgL4 8s infinite}
+
+/* screen + audience */
+.mg-pulse{transform-box:fill-box;transform-origin:center;animation:mgPulse 2.6s ease-out infinite}
+.mg-bar{transform-box:fill-box;transform-origin:bottom;animation:mgBar 4s ease-in-out infinite;animation-delay:calc(var(--i) * .25s)}
+.mg-person{transform-box:fill-box;transform-origin:bottom;animation:mgBob 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * -.6s)}
+.mg-hand{transform-box:fill-box;transform-origin:bottom left;animation:mgHand 2.4s ease-in-out infinite}
+
+@keyframes mgDash{to{stroke-dashoffset:-12}}
+@keyframes mgGlow{50%{transform:scale(1.25);opacity:.6}}
+@keyframes mgFlame{to{transform:scaleX(1.5)}}
+@keyframes mgH2{0%,22%{fill:#eef2fb}26%,96%{fill:#cfe0ff}100%{fill:#eef2fb}}
+@keyframes mgD2{0%,22%{fill:#c3cee3}26%,96%{fill:#2f6bff}100%{fill:#c3cee3}}
+@keyframes mgL2{0%,22%{fill:#8a98b4}26%,96%{fill:#0f1c33}100%{fill:#8a98b4}}
+@keyframes mgH3{0%,72%{fill:#eef2fb}76%,96%{fill:#cfe0ff}100%{fill:#eef2fb}}
+@keyframes mgD3{0%,72%{fill:#c3cee3}76%,96%{fill:#2f6bff}100%{fill:#c3cee3}}
+@keyframes mgL3{0%,72%{fill:#8a98b4}76%,96%{fill:#0f1c33}100%{fill:#8a98b4}}
+@keyframes mgH4{0%,94%{fill:#eef2fb}97%,99%{fill:#ffe3a8}100%{fill:#eef2fb}}
+@keyframes mgD4{0%,94%{fill:#c3cee3}97%,99%{fill:#f59e0b}100%{fill:#c3cee3}}
+@keyframes mgL4{0%,94%{fill:#8a98b4}97%,99%{fill:#0f1c33}100%{fill:#8a98b4}}
+@keyframes mgPulse{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+@keyframes mgBar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes mgBob{50%{transform:translateY(-4px)}}
+@keyframes mgHand{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes mgPing{70%{box-shadow:0 0 0 9px rgba(245,158,11,0)}0%{box-shadow:0 0 0 0 rgba(245,158,11,.55)}}
+
+@media (max-height:760px){.mg{position:static}}
+@media (max-width:900px){
+  .exp-layout{grid-template-columns:1fr}
+  .mg{position:static;max-width:460px;margin-inline:auto}
+}
+@media (prefers-reduced-motion:reduce){.mg *{animation:none!important}}
+</style></head>
+<body><div class="wrap"><div class="exp-layout"><div class="exp-cards"><div style="background:#f6f8fc;border:1px solid #dde4f0;border-radius:16px;padding:24px;height:230px"><h3 style="margin:0 0 8px">Sample experience card</h3><p style="margin:0;color:#566178">Your cards stay here on the left.</p></div><div style="background:#f6f8fc;border:1px solid #dde4f0;border-radius:16px;padding:24px;height:230px"><h3 style="margin:0 0 8px">Sample experience card</h3><p style="margin:0;color:#566178">Your cards stay here on the left.</p></div></div><!-- EXPERIENCE RIGHT SIDE: merged scene (rocket journey + projects & workshops view) -->
+<!-- Wrap your existing experience cards like this:
+<div class="exp-layout">
+  <div class="exp-cards"> ...your Project Experience + Workshops & Seminars cards... </div>
+  (paste the block below here)
+</div>
+-->
+<aside class="mg reveal" aria-label="My journey: learning, projects and workshops">
+  <div class="mg-head">
+    <h3>My Journey</h3>
+    <p>Projects and workshops that moved me forward</p>
+  </div>
+
+  <svg viewBox="0 -4 420 500" aria-hidden="true">
+    <defs>
+      <radialGradient id="mgb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#dbe7ff"/><stop offset="1" stop-color="#dbe7ff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="mgp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f6bff"/><stop offset=".62" stop-color="#22d3ee"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+      <linearGradient id="mga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+      <linearGradient id="mgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset="1" stop-color="#f4506a"/></linearGradient>
+      <radialGradient id="mgg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fbbf24" stop-opacity=".55"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+      <radialGradient id="mgw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe6c4"/><stop offset="1" stop-color="#ffe6c4" stop-opacity="0"/></radialGradient>
+      <filter id="mgs" x="-30%" y="-40%" width="160%" height="220%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#0a1a50" flood-opacity=".32"/></filter>
+    </defs>
+
+    <!-- soft background glow -->
+    <circle cx="210" cy="250" r="225" fill="url(#mgb)"/>
+    <circle cx="350" cy="330" r="120" fill="url(#mgw)"/>
+
+    <g transform="translate(0,-215)">
+    <!-- projects & workshops screen -->
+    <rect x="70" y="225" width="280" height="120" rx="14" fill="#0d2145" filter="url(#mgs)"/>
+    <rect x="70" y="225" width="280" height="22" rx="14" fill="#16315e"/><rect x="70" y="237" width="280" height="10" fill="#16315e"/>
+    <circle cx="86" cy="236" r="3.5" fill="#ff6b6b"/><circle cx="98" cy="236" r="3.5" fill="#fbbf24"/><circle cx="110" cy="236" r="3.5" fill="#34d399"/>
+    <text x="206" y="240" fill="#8fa4c9" font-size="10" font-family="Inter,sans-serif">Projects &amp; Workshops</text>
+
+    <circle class="mg-pulse" cx="120" cy="298" r="28" fill="none" stroke="#22d3ee" stroke-width="2"/>
+    <path d="M108 275v-6M120 275v-6M132 275v-6M108 321v6M120 321v6M132 321v6M97 287h-6M97 298h-6M97 309h-6M143 287h6M143 298h6M143 309h6" stroke="#5b8cff" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="97" y="275" width="46" height="46" rx="11" fill="url(#mga)"/>
+    <text x="120" y="305" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" font-family="Sora,sans-serif">AI</text>
+
+    <rect x="170" y="262" width="60" height="7" rx="3.5" fill="#fbbf24"/><rect x="236" y="262" width="50" height="7" rx="3.5" fill="#3a5385"/>
+    <rect x="180" y="275" width="80" height="7" rx="3.5" fill="#5b8cff"/><rect x="266" y="275" width="32" height="7" rx="3.5" fill="#5eead4"/>
+    <rect class="mg-bar" style="--i:0" x="176" y="308" width="20" height="24" rx="4" fill="#2f6bff"/>
+    <rect class="mg-bar" style="--i:1" x="204" y="298" width="20" height="34" rx="4" fill="#22d3ee"/>
+    <rect class="mg-bar" style="--i:2" x="232" y="288" width="20" height="44" rx="4" fill="#fbbf24"/>
+    <rect class="mg-bar" style="--i:3" x="260" y="302" width="20" height="30" rx="4" fill="#5eead4"/>
+    <rect x="200" y="345" width="20" height="10" fill="#c3cee3"/>
+
+    <!-- audience -->
+    <g class="mg-person" style="--i:0"><circle cx="70" cy="392" r="13" fill="#5b8cff"/><path d="M46 450v-12a24 24 0 0 1 48 0v12z" fill="#2f6bff"/></g>
+    <g class="mg-person" style="--i:1"><circle cx="140" cy="392" r="13" fill="#22d3ee"/><path d="M116 450v-12a24 24 0 0 1 48 0v12z" fill="#0ea5c4"/></g>
+    <g class="mg-person" style="--i:2"><circle cx="210" cy="392" r="13" fill="#fbbf24"/><path d="M186 450v-12a24 24 0 0 1 48 0v12z" fill="#f59e0b"/><path class="mg-hand" d="M230 438l9-30" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/></g>
+    <g class="mg-person" style="--i:3"><circle cx="280" cy="392" r="13" fill="#818cf8"/><path d="M256 450v-12a24 24 0 0 1 48 0v12z" fill="#4f46e5"/></g>
+    <g class="mg-person" style="--i:4"><circle cx="350" cy="392" r="13" fill="#2dd4bf"/><path d="M326 450v-12a24 24 0 0 1 48 0v12z" fill="#0d9488"/></g>
+
+    </g>
+
+    <g transform="translate(0,275)">
+    <!-- journey path -->
+    <path d="M30 175 C110 175 120 105 205 100 S320 40 385 25" fill="none" stroke="#dbe5ff" stroke-width="6" stroke-linecap="round"/>
+    <path class="mg-dash" d="M30 175 C110 175 120 105 205 100 S320 40 385 25" fill="none" stroke="url(#mgp)" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 9"/>
+    <circle class="mg-glow" cx="385" cy="25" r="30" fill="url(#mgg)"/>
+
+    <!-- milestones -->
+    <g>
+      <circle cx="30" cy="175" r="11" fill="#cfe0ff"/><circle cx="30" cy="175" r="5" fill="#2f6bff"/>
+      <text x="30" y="202" text-anchor="middle" fill="#0f1c33" font-size="12" font-weight="600" font-family="Inter,sans-serif">Learn</text>
+    </g>
+    <g class="mg-n n2">
+      <circle class="halo" cx="116" cy="139" r="11"/><circle class="dot" cx="116" cy="139" r="5"/>
+      <text class="lab" x="131" y="166" font-size="12" font-weight="600" font-family="Inter,sans-serif">Group Project</text>
+    </g>
+    <g class="mg-n n3">
+      <circle class="halo" cx="302" cy="66" r="11"/><circle class="dot" cx="302" cy="66" r="5"/>
+      <text class="lab" x="317" y="93" font-size="12" font-weight="600" font-family="Inter,sans-serif">AI Workshop</text>
+    </g>
+    <g class="mg-n n4">
+      <circle class="halo" cx="385" cy="25" r="13"/><circle class="dot" cx="385" cy="25" r="6"/>
+      <text class="lab" x="392" y="-4" text-anchor="end" font-size="12" font-weight="700" font-family="Inter,sans-serif">Software Engineer</text>
+    </g>
+
+    <!-- rocket -->
+    <g>
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="auto" calcMode="linear" path="M30 175 C110 175 120 105 205 100 S320 40 385 25"/>
+      <g transform="scale(1.15)">
+        <path class="mg-flame" d="M-14 0 L-30 -5 L-24 0 L-30 5 Z" fill="#fbbf24"/>
+        <path d="M-8 -6 L-17 -13 L-3 -6 Z M-8 6 L-17 13 L-3 6 Z" fill="#0a1a33"/>
+        <path d="M-14 -6 H4 Q17 -6 22 0 Q17 6 4 6 H-14 Z" fill="url(#mgr)"/>
+        <path d="M14 -5.2 Q19 -4 22 0 Q19 4 14 5.2 Z" fill="#0a1a33"/>
+        <circle cx="3" cy="0" r="3.4" fill="#bff6ff"/>
+      </g>
+    </g>
+    </g>
+  </svg>
+
+  <p class="mg-live"><b aria-hidden="true"></b>Currently studying &amp; learning new skills</p>
+</aside>
+</div></div></body></html>

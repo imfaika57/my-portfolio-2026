@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeSync - Daily Life Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="languageButton" onclick="toggleLanguage()">
+    தமிழ் </button>
+
+    <header class="header">
+        <h2>☀️ LifeSync</h2>
+        <span>My Daily Assistant</span>
+    </header>
+     
+    <div class="dashboard-summary">
+
+    <div class="card">
+        <h3>📋 Total Tasks</h3>
+        <h2 id="taskCount">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>💰 Total Expenses</h3>
+        <h2 id="expenseSummary">Rs. 0</h2>
+    </div>
+
+    <div class="card">
+        <h3>📚 Study Tasks</h3>
+        <h2 id="studyCount">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>📝 Saved Notes</h3>
+        <h2 id="noteCount">0</h2>
+    </div>
+
+</div>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>வணக்கம்! 👋</h1>
+            <p>Make today a beautiful day.</p>
+        </section>
+
+        <section class="cards">
+            <div class="card">
+                <h3>✅ My Tasks</h3>
+                <h2 id="taskCount">0</h2>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class ="card">
+                <h2>💰 My Expenses </h2>
+                <h3>Total Spent : Rs. <span id = "totalExpense">0</span></h3>
+                
+                <input type = "text" id = "expenseName" placeholder = "Expense name">
+                <input type = "number" id = "expenseAmount" placeholder = "Amount (Rs.)">
+                <button onclick = "addExpense()">Add Expense</button>
+                <ul id = "expenseList"></ul>  
+            </div>
+
+            <div class="card">
+              <h2>📚 Study Planner</h2>
+
+              <input type="text" id="subjectName" placeholder="Subject name">
+
+              <input type="text" id="studyTask" placeholder="What to study?">
+
+              <input type="date" id="studyDate">
+
+              <button onclick="addStudyTask()">Add Study Task</button>
+
+              <ul id="studyList"></ul>
+             </div>
+
+             <div class="card">
+              <h2>📝 Personal Notes</h2>
+              <input type="text" id="noteTitle" placeholder="Note title">
+              <textarea id="noteContent" placeholder="Write your notes here..."></textarea>
+
+               <button onclick="addNote()">Save Note</button>
+               <ul id="notesList"></ul>
+             </div>
+             <div class="card">
+    <h2>🌟 Daily Motivation</h2>
+
+    <h3 id="motivationQuote">
+        Believe in yourself!
+    </h3>
+
+    <p id="motivationMessage">
+        Every small step takes you closer to your dreams.
+    </p>
+
+    <button onclick="newMotivation()">
+        New Motivation ✨
+    </button>
+</div>
+        </section>
+
+        <section class="todo">
+            <h2>📝 Today's To-do List</h2>
+
+            <div class="input-area">
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter your task..."
+                >
+                <button id="addBtn">Add +</button>
+            </div>
+
+            <ul id="taskList"></ul>
+        </section>
+
+        <section class="motivation">
+            <h2>🌸 Today's Motivation</h2>
+            <p>
+                நம்பிக்கையுடன் தொடங்கு.
+                வெற்றி உன்னைத் தேடி வரும்!
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Made with ❤️ | LifeSync 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
